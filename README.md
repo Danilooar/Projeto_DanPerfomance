@@ -64,28 +64,29 @@ DanPerformance é uma aplicação web feita com Django para monitoramento comple
 
 ```bash
 git clone https://github.com/Danilooar/Projeto_DanPerfomance.git
-
-Acesse a pasta do projeto:
-
+```
+##Acesse a pasta do projeto:
+```
 cd Projeto_DanPerfomance
-
+```
 Crie e ative o ambiente virtual:
-
+```
 python -m venv venv
 source venv/bin/activate  # ou venv\\Scripts\\activate no Windows
-
+```
 Instale as dependências:
-
+```
 pip install -r requirements.txt
+```
 
 Rode as migrações:
-
+```
 python manage.py migrate
-
+```
 Inicie o servidor:
-
+```
 python manage.py runserver
-
+```
 
 
 
