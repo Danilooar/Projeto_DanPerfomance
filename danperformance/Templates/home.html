@@ -1,0 +1,425 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}DanPerformance - Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container bg-dark">
+    <!-- Header Section -->
+    <div class="dashboard-header">
+        <div>
+            <h1 class="text-gradient">
+                <span class="fw-bold">DAN</span><span class="text-warning">PERFORMANCE</span>
+                <small class="text-muted">Dashboard</small>
+            </h1>
+            <div class="d-flex align-items-center mt-2">
+                <span class="badge bg-dark text-warning me-2">
+                    <i class="bi bi-person-circle me-1"></i> {{ athlete_name }}
+                </span>
+                <span class="text-muted small">
+                    <i class="bi bi-clock-history me-1"></i> Atualizado há 15 min • Semana {{ current_week }}
+                </span>
+            </div>
+        </div>
+        <button class="btn btn-sm btn-outline-warning">
+            <i class="bi bi-arrow-clockwise me-1"></i> Atualizar
+        </button>
+    </div>
+
+    <!-- Key Metrics -->
+    <div class="metrics-grid">
+        <!-- Training -->
+        <div class="metric-card">
+            <div class="card-header bg-dark border-bottom border-warning">
+                <i class="bi bi-calendar-check text-warning me-2"></i>
+                <span>Treinos Semanais</span>
+            </div>
+            <div class="card-body">
+                <h3 class="display-5 fw-bold">5<small class="text-muted fs-5">/8</small></h3>
+                <div class="progress mt-3 bg-dark" style="height: 6px;">
+                    <div class="progress-bar bg-warning" style="width: 62.5%"></div>
+                </div>
+                <div class="d-flex justify-content-between mt-2 small">
+                    <span class="text-muted">62.5% concluído</span>
+                    <span class="text-success">+2 vs semana passada</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Distance -->
+        <div class="metric-card">
+            <div class="card-header bg-dark border-bottom border-info">
+                <i class="bi bi-signpost-split text-info me-2"></i>
+                <span>Distância Total</span>
+            </div>
+            <div class="card-body">
+                <h3 class="display-5 fw-bold">78<small class="text-muted fs-5">km</small></h3>
+                <div class="distance-breakdown mt-3">
+                    <div class="d-flex justify-content-between small text-muted">
+                        <span><i class="bi bi-bicycle text-primary me-1"></i> 45km</span>
+                        <span><i class="bi bi-person-running text-success me-1"></i> 28km</span>
+                        <span><i class="bi bi-water text-info me-1"></i> 5km</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Last Workout -->
+        <div class="metric-card">
+            <div class="card-header bg-dark border-bottom border-success">
+                <i class="bi bi-activity text-success me-2"></i>
+                <span>Último Treino</span>
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-2">
+                    <span class="badge bg-dark text-info">
+                        <i class="bi bi-water me-1"></i> Natação
+                    </span>
+                    <small class="text-muted ms-2"><i class="bi bi-clock me-1"></i>2d atrás</small>
+                </div>
+                <h4 class="fw-bold">3.2<small class="text-muted fs-6">km</small></h4>
+                <p class="text-muted mb-3">1h25m • Zona 3</p>
+                <div class="d-flex justify-content-between small">
+                    <span class="text-warning"><i class="bi bi-lightning-fill me-1"></i>Intens: 7.2/10</span>
+                    <span class="text-danger"><i class="bi bi-heart-fill me-1"></i>FC: 142bpm</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recovery -->
+        <div class="metric-card">
+            <div class="card-header bg-dark border-bottom border-danger">
+                <i class="bi bi-heart-pulse text-danger me-2"></i>
+                <span>Recuperação</span>
+            </div>
+            <div class="card-body">
+                <h3 class="display-5 fw-bold">82<small class="text-muted fs-5">%</small></h3>
+                <div class="progress mt-3 bg-dark" style="height: 6px;">
+                    <div class="progress-bar bg-success" style="width: 82%"></div>
+                </div>
+                <div class="mt-2">
+                    <span class="badge bg-dark text-success">
+                        <i class="bi bi-check-circle-fill me-1"></i> Pronto para treino intenso
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-content">
+        <!-- Performance Chart -->
+        <div class="chart-container">
+            <div class="card bg-darker border-0">
+                <div class="card-header bg-dark border-0 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-graph-up text-warning me-2"></i>Análise de Performance
+                    </h5>
+                    <select class="form-select form-select-sm bg-dark text-light border-secondary" style="width: auto;">
+                        <option>Últimas 4 semanas</option>
+                        <option>Última semana</option>
+                        <option>Últimos 3 meses</option>
+                    </select>
+                </div>
+                <div class="card-body">
+                    <canvas id="performanceChart" height="300"></canvas>
+                    <div class="d-flex justify-content-center mt-3">
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-warning active">
+                                <i class="bi bi-lightning-fill me-1"></i> Intensidade
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary">
+                                <i class="bi bi-stack me-1"></i> Volume
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-up-right-circle me-1"></i> Progresso
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upcoming Workouts -->
+        <div class="workouts-container">
+            <div class="card bg-darker border-0 h-100">
+                <div class="card-header bg-dark border-0 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-calendar2-event text-success me-2"></i>Próximos Treinos
+                    </h5>
+                    <button class="btn btn-sm btn-outline-success">
+                        <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        <!-- Cycling -->
+                        <div class="list-group-item bg-darker border-secondary">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-dark text-primary p-2 rounded me-3">
+                                    <i class="bi bi-bicycle fs-5"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1 fw-bold">Ciclismo - 40km</h6>
+                                    <div class="d-flex gap-2">
+                                        <span class="badge bg-dark text-primary">Zona 3</span>
+                                        <span class="badge bg-dark text-primary">Intervalos</span>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <div class="text-warning fw-bold">Amanhã</div>
+                                    <small class="text-muted">7:00 AM</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Running -->
+                        <div class="list-group-item bg-darker border-secondary">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-dark text-success p-2 rounded me-3">
+                                    <i class="bi bi-person-running fs-5"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1 fw-bold">Corrida - 10km</h6>
+                                    <div class="d-flex gap-2">
+                                        <span class="badge bg-dark text-success">Zona 2</span>
+                                        <span class="badge bg-dark text-success">Resistência</span>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <div class="text-warning fw-bold">Sexta</div>
+                                    <small class="text-muted">6:30 AM</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Swimming -->
+                        <div class="list-group-item bg-darker border-secondary">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-dark text-info p-2 rounded me-3">
+                                    <i class="bi bi-water fs-5"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1 fw-bold">Natação - 2km</h6>
+                                    <div class="d-flex gap-2">
+                                        <span class="badge bg-dark text-info">Técnica</span>
+                                        <span class="badge bg-dark text-info">Séries 400m</span>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <div class="text-warning fw-bold">Sábado</div>
+                                    <small class="text-muted">8:00 AM</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-3">
+                        <button class="btn btn-sm btn-outline-success w-100">
+                            <i class="bi bi-calendar2-week me-1"></i> Ver Agenda Completa
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Health & Nutrition -->
+    <div class="health-section">
+        <!-- Health Metrics -->
+        <div class="health-container">
+            <div class="card bg-darker border-0 h-100">
+                <div class="card-header bg-dark border-0">
+                    <h5 class="mb-0">
+                        <i class="bi bi-heart-pulse text-danger me-2"></i>Saúde & Recuperação
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <!-- Hydration -->
+                        <div class="col-md-6">
+                            <div class="p-3 bg-dark rounded">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-darker text-info p-2 rounded me-2">
+                                        <i class="bi bi-droplet-fill"></i>
+                                    </div>
+                                    <h6 class="mb-0 fw-bold">HIDRATAÇÃO</h6>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h3 class="mb-0 fw-bold">3<small class="text-muted fs-6">/4L</small></h3>
+                                    <span class="badge bg-dark text-info">75%</span>
+                                </div>
+                                <div class="progress bg-darker" style="height: 6px;">
+                                    <div class="progress-bar bg-info" style="width: 75%"></div>
+                                </div>
+                                <div class="d-flex justify-content-between mt-2 small text-muted">
+                                    <span>Meta diária</span>
+                                    <span>4 litros</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Sleep -->
+                        <div class="col-md-6">
+                            <div class="p-3 bg-dark rounded">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-darker text-success p-2 rounded me-2">
+                                        <i class="bi bi-moon-stars-fill"></i>
+                                    </div>
+                                    <h6 class="mb-0 fw-bold">SONO</h6>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h3 class="mb-0 fw-bold">6.5<small class="text-muted fs-6">h</small></h3>
+                                    <span class="badge bg-dark text-success">81%</span>
+                                </div>
+                                <div class="progress bg-darker" style="height: 6px;">
+                                    <div class="progress-bar bg-success" style="width: 81%"></div>
+                                </div>
+                                <div class="d-flex justify-content-between mt-2 small text-muted">
+                                    <span>Profundidade</span>
+                                    <span>92%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Heart Rate -->
+                        <div class="col-12">
+                            <div class="p-3 bg-dark rounded">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-darker text-danger p-2 rounded me-2">
+                                        <i class="bi bi-heart-fill"></i>
+                                    </div>
+                                    <h6 class="mb-0 fw-bold">FREQUÊNCIA CARDÍACA</h6>
+                                </div>
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <div class="display-6 fw-bold text-danger">72</div>
+                                        <small class="text-muted">Repouso</small>
+                                    </div>
+                                    <div class="col-4 border-start border-end border-secondary">
+                                        <div class="display-6 fw-bold text-warning">142</div>
+                                        <small class="text-muted">Média</small>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="display-6 fw-bold text-primary">185</div>
+                                        <small class="text-muted">Máxima</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Nutrition -->
+        <div class="nutrition-container">
+            <div class="card bg-darker border-0 h-100">
+                <div class="card-header bg-dark border-0">
+                    <h5 class="mb-0">
+                        <i class="bi bi-nutrition text-warning me-2"></i>Nutrição Diária
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <!-- Macros Chart -->
+                        <div class="col-md-6">
+                            <div class="p-3 bg-dark rounded h-100 d-flex flex-column">
+                                <h6 class="fw-bold mb-3">MACRONUTRIENTES</h6>
+                                <div class="flex-grow-1 d-flex justify-content-center align-items-center">
+                                    <canvas id="macrosChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Macros Breakdown -->
+                        <div class="col-md-6">
+                            <div class="p-3 bg-dark rounded h-100">
+                                <h6 class="fw-bold mb-3">DISTRIBUIÇÃO</h6>
+                                
+                                <!-- Protein -->
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span class="fw-bold">
+                                            <i class="bi bi-droplet-fill text-danger me-1"></i>PROTEÍNAS
+                                        </span>
+                                        <strong>120g (35%)</strong>
+                                    </div>
+                                    <div class="progress bg-darker" style="height: 6px;">
+                                        <div class="progress-bar bg-danger" style="width: 35%"></div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Carbs -->
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span class="fw-bold">
+                                            <i class="bi bi-basket-fill text-warning me-1"></i>CARBOIDRATOS
+                                        </span>
+                                        <strong>180g (50%)</strong>
+                                    </div>
+                                    <div class="progress bg-darker" style="height: 6px;">
+                                        <div class="progress-bar bg-warning" style="width: 50%"></div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Fats -->
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span class="fw-bold">
+                                            <i class="bi bi-droplet-half text-primary me-1"></i>GORDURAS
+                                        </span>
+                                        <strong>50g (15%)</strong>
+                                    </div>
+                                    <div class="progress bg-darker" style="height: 6px;">
+                                        <div class="progress-bar bg-primary" style="width: 15%"></div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Calories -->
+                                <div class="mt-4 p-3 bg-darker rounded">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">CALORIAS</h6>
+                                            <small class="text-muted">Meta diária: 2,400 kcal</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <h4 class="mb-0 fw-bold">2,150</h4>
+                                            <small class="text-danger fw-bold">-250 kcal</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <div class="d-flex justify-content-between align-items-center p-3 bg-dark rounded">
+            <h5 class="mb-0 fw-bold">
+                <i class="bi bi-lightning-charge-fill text-warning me-2"></i>AÇÕES RÁPIDAS
+            </h5>
+            <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-gear-fill me-1"></i> Configurações
+                </button>
+                <button class="btn btn-sm btn-warning">
+                    <i class="bi bi-plus-circle-fill me-1"></i> Novo Treino
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

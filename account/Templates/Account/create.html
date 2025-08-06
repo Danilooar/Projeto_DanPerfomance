@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Dan Performance</title>
+    <link rel="stylesheet" href="{% static '/css/create.css' %}">
+</head>
+<body>
+    <div class="signup-container">
+        <div class="form-header">
+            <h2>Criar Conta</h2>
+            <p>Preencha os campos abaixo para se cadastrar</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            {% if form.errors %}
+                <div class="alert">
+                    Por favor, corrija os erros abaixo.
+                </div>
+            {% endif %}
+
+            <!-- Username -->
+            <div class="input-group">
+                <span class="icon">👤</span>
+                <input type="text" name="username" placeholder="Nome de usuário" required>
+                {% if form.username.errors %}
+                    <small class="error-message">{{ form.username.errors.0 }}</small>
+                {% endif %}
+            </div>
+
+            <!-- Email -->
+            <div class="input-group">
+                <span class="icon">✉️</span>
+                <input type="email" name="email" placeholder="E-mail" required>
+                {% if form.email.errors %}
+                    <small class="error-message">{{ form.email.errors.0 }}</small>
+                {% endif %}
+            </div>
+
+            <!-- First Name -->
+            <div class="input-group">
+                <span class="icon">👤</span>
+                <input type="text" name="first_name" placeholder="Primeiro nome" required>
+                {% if form.first_name.errors %}
+                    <small class="error-message">{{ form.first_name.errors.0 }}</small>
+                {% endif %}
+            </div>
+
+            <!-- Last Name -->
+            <div class="input-group">
+                <span class="icon">👤</span>
+                <input type="text" name="last_name" placeholder="Sobrenome" required>
+                {% if form.last_name.errors %}
+                    <small class="error-message">{{ form.last_name.errors.0 }}</small>
+                {% endif %}
+            </div>
+
+            <!-- Password -->
+            <div class="input-group">
+                <span class="icon">🔒</span>
+                <input type="password" name="password" id="password" placeholder="Senha" required>
+                <span class="toggle-password" onclick="togglePassword()">👁️</span>
+                {% if form.password.errors %}
+                    <small class="error-message">{{ form.password.errors.0 }}</small>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="signup-button">CADASTRAR</button>
+
+            <div class="login-link">
+                Já tem uma conta? <a href="{% url 'login' %}">Faça login</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.querySelector('.toggle-password');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.textContent = '👁️';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.textContent = '👁️';
+            }
+        }
+    </script>
+</body>
+</html>

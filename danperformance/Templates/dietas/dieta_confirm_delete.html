@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'dietas/css/dietas.css' %}">
+{% endblock %}
+
+<div class="delete-confirmation">
+    <h1>Confirmar Exclusão</h1>
+    
+    <p class="delete-message">
+        Tem certeza que deseja excluir a dieta de <strong>{{ object.data|date:"d/m/Y" }}</strong>?
+    </p>
+    
+    <div class="diet-info">
+        <p><strong>Calorias:</strong> {{ object.calorias }} kcal</p>
+        <p><strong>Proteínas:</strong> {{ object.proteinas }}g</p>
+        <p><strong>Carboidratos:</strong> {{ object.carboidratos }}g</p>
+        <p><strong>Gorduras:</strong> {{ object.gorduras }}g</p>
+    </div>
+    
+    <form method="post" class="delete-form">
+        {% csrf_token %}
+        <button type="submit" class="btn-delete-confirm">
+            <i class="fas fa-trash"></i> Confirmar Exclusão
+        </button>
+        <a href="{% url 'dietas:dieta_list' %}" class="btn-cancel">
+            <i class="fas fa-times"></i> Cancelar
+        </a>
+    </form>
+</div>
+{% endblock %}

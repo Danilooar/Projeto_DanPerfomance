@@ -1,0 +1,318 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Performance Hub | Dan Performance{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/treinos.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="performance-hero bg-dark py-5">
+    <div class="container">
+        <div class="hero-content text-center">
+            <h1 class="hero-title display-4 mb-3">
+                <span class="text-warning">Meu</span> Performance Hub
+                <i class="fas fa-fire-alt ms-2"></i>
+            </h1>
+            <p class="hero-subtitle lead text-muted">Monitoramento inteligente para atletas de alta performance</p>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-section py-5">
+    <div class="container">
+        <div class="dashboard-header mb-5">
+            <div class="header-content d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h3 mb-0">
+                    <i class="fas fa-dumbbell text-warning me-2"></i>
+                    Registro de Treinos
+                </h2>
+                <a href="/nova-url-para-treino/" class="btn btn-warning">
+                    <i class="fas fa-plus-circle me-2"></i> Novo Treino
+                </a>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="stat-card card h-100 border-start border-warning border-4">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-calendar-week text-warning me-3 fs-4"></i>
+                                <div>
+                                    <h3 class="mb-0">8</h3>
+                                    <p class="mb-0 text-muted">Treinos Semanais</p>
+                                </div>
+                            </div>
+                            <span class="badge bg-success bg-opacity-10 text-success">+2</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="stat-card card h-100 border-start border-warning border-4">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-road text-warning me-3 fs-4"></i>
+                                <div>
+                                    <h3 class="mb-0">128 <small class="fs-6 text-muted">km</small></h3>
+                                    <p class="mb-0 text-muted">Distância Mensal</p>
+                                </div>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-warning" role="progressbar" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="stat-card card h-100 border-start border-warning border-4">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-heartbeat text-warning me-3 fs-4"></i>
+                                <div>
+                                    <h3 class="mb-0">142 <small class="fs-6 text-muted">bpm</small></h3>
+                                    <p class="mb-0 text-muted">FC Média</p>
+                                </div>
+                            </div>
+                            <span class="badge bg-warning bg-opacity-10 text-warning">Zona 3</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            {% for treino in treinos %}
+            <div class="col-lg-4 col-md-6">
+                <div class="training-card card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center bg-dark bg-opacity-25">
+                        <span class="badge {% if treino.modalidade == 'musculacao' %}bg-orange{% else %}bg-primary{% endif %} bg-opacity-10 text-{% if treino.modalidade == 'musculacao' %}orange{% else %}primary{% endif %}">
+                            <i class="fas {% if treino.modalidade == 'musculacao' %}fa-dumbbell{% else %}fa-running{% endif %} me-2"></i>
+                            {{ treino.get_modalidade_display }}
+                        </span>
+                        <small class="text-muted">{{ treino.data_criacao|date:"d/m/Y" }}</small>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="d-flex gap-4 mb-3">
+                            <div class="metric">
+                                <i class="fas fa-clock text-muted me-2"></i>
+                                <span>{{ treino.duracao }}</span>
+                            </div>
+                            
+                            {% if treino.modalidade == 'musculacao' %}
+                            <div class="metric">
+                                <i class="fas fa-dumbbell text-muted me-2"></i>
+                                <span>{{ treino.membro }}</span>
+                            </div>
+                            {% else %}
+                            <div class="metric">
+                                <i class="fas fa-route text-muted me-2"></i>
+                                <span>{{ treino.distancia }} km</span>
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        {% if treino.modalidade == 'musculacao' %}
+                        <div class="mb-3">
+                            <h6 class="text-warning">Exercícios</h6>
+                            <p class="mb-0">{{ treino.exercicios|truncatechars:80 }}</p>
+                        </div>
+                        {% endif %}
+                        
+                        <div>
+                            <h6 class="text-warning">Sensação</h6>
+                            <div class="feeling-rating mb-2">
+                                {% with feeling=treino.como_sente|lower %}
+                                    {% if "ótimo" in feeling %}
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                    {% elif "bom" in feeling %}
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="far fa-star text-warning"></i>
+                                    {% else %}
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="far fa-star text-warning"></i>
+                                        <i class="far fa-star text-warning"></i>
+                                    {% endif %}
+                                {% endwith %}
+                            </div>
+                            <p class="mb-0">{{ treino.como_sente|truncatechars:100 }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer bg-transparent d-flex justify-content-between">
+                        <button class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-chart-line me-1"></i> Detalhes
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-edit me-1"></i> Editar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Modal de Novo Treino -->
+<div class="modal fade" id="novoTreinoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content bg-dark">
+            <div class="modal-header border-warning">
+                <h3 class="modal-title">
+                    <i class="fas fa-plus-circle text-warning me-2"></i> Registrar Novo Treino
+                </h3>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            
+            <div class="modal-body">
+                <form method="post" class="row g-3">
+                    {% csrf_token %}
+                    
+                    <div class="col-md-6">
+                        <label for="id_modalidade" class="form-label">
+                            <i class="fas fa-tag text-warning me-2"></i> Modalidade
+                        </label>
+                        {{ form.modalidade }}
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label for="id_duracao" class="form-label">
+                            <i class="fas fa-clock text-warning me-2"></i> Duração
+                        </label>
+                        {{ form.duracao }}
+                    </div>
+                    
+                    <div id="campos-musculacao" style="display: none;">
+                        <div class="col-12">
+                            <label for="id_membro" class="form-label">
+                                <i class="fas fa-dumbbell text-warning me-2"></i> Membro
+                            </label>
+                            {{ form.membro }}
+                        </div>
+                        
+                        <div class="col-12">
+                            <label for="id_exercicios" class="form-label">
+                                <i class="fas fa-list-ol text-warning me-2"></i> Exercícios
+                            </label>
+                            {{ form.exercicios }}
+                        </div>
+                    </div>
+                    
+                    <div id="campos-aerobicos" style="display: none;">
+                        <div class="col-md-4">
+                            <label for="id_distancia" class="form-label">
+                                <i class="fas fa-route text-warning me-2"></i> Distância (km)
+                            </label>
+                            {{ form.distancia }}
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label for="id_pace" class="form-label">
+                                <i class="fas fa-tachometer-alt text-warning me-2"></i> Pace
+                            </label>
+                            {{ form.pace }}
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label for="id_frequencia_cardiaca" class="form-label">
+                                <i class="fas fa-heartbeat text-warning me-2"></i> FC (bpm)
+                            </label>
+                            {{ form.frequencia_cardiaca }}
+                        </div>
+                    </div>
+                    
+                    <div class="col-12">
+                        <label for="id_como_sente" class="form-label">
+                            <i class="fas fa-smile text-warning me-2"></i> Sensação
+                        </label>
+                        {{ form.como_sente }}
+                        <div class="feeling-emoji mt-2">
+                            <span class="emoji-option" data-value="Péssimo">😞</span>
+                            <span class="emoji-option" data-value="Ruim">😕</span>
+                            <span class="emoji-option" data-value="Normal">😐</span>
+                            <span class="emoji-option" data-value="Bom">😊</span>
+                            <span class="emoji-option" data-value="Ótimo">🤩</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 mt-4 d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-2"></i> Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-warning">
+                            <i class="fas fa-save me-2"></i> Salvar Treino
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Controle dos campos condicionais
+    const modalidadeSelect = document.getElementById('id_modalidade');
+    const camposMusculacao = document.getElementById('campos-musculacao');
+    const camposAerobicos = document.getElementById('campos-aerobicos');
+    
+    function toggleCampos() {
+        const isMusculacao = modalidadeSelect.value === 'musculacao';
+        
+        if (camposMusculacao && camposAerobicos) {
+            camposMusculacao.style.display = isMusculacao ? 'block' : 'none';
+            camposAerobicos.style.display = !isMusculacao ? 'block' : 'none';
+        }
+    }
+    
+    if (modalidadeSelect) {
+        modalidadeSelect.addEventListener('change', toggleCampos);
+        toggleCampos(); // Executa na carga inicial
+    }
+    
+    // Seletor de emoji para sensação
+    const emojiOptions = document.querySelectorAll('.emoji-option');
+    const comoSenteField = document.getElementById('id_como_sente');
+    
+    emojiOptions.forEach(option => {
+        option.addEventListener('click', function() {
+            emojiOptions.forEach(opt => opt.classList.remove('active'));
+            this.classList.add('active');
+            if (comoSenteField) {
+                comoSenteField.value = this.getAttribute('data-value');
+            }
+        });
+    });
+    
+    // Efeito hover nos cards de treino
+    const trainingCards = document.querySelectorAll('.training-card');
+    
+    trainingCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+            this.style.boxShadow = '0 10px 20px rgba(255, 193, 7, 0.1)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = 'none';
+        });
+    });
+});
+</script>
+{% endblock %}

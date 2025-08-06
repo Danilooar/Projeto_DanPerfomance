@@ -1,0 +1,619 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Hábitos & Tarefas | DanPerformance{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/habits-tasks.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="habits-hero bg-dark-gradient py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold text-white mb-3">
+                    <span class="text-yellow">Hábitos</span> & <span class="text-yellow">Tarefas</span>
+                </h1>
+                <p class="lead text-light opacity-75 mb-4">Construa rotinas poderosas e maximize sua performance diária com nosso sistema de acompanhamento inteligente</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <button class="btn btn-yellow btn-lg px-4 py-2 rounded-pill fw-semibold" data-bs-toggle="modal" data-bs-target="#newHabitModal">
+                        <i class="bi bi-plus-circle-fill me-2"></i>Novo Hábito
+                    </button>
+                    <button class="btn btn-outline-light btn-lg px-4 py-2 rounded-pill fw-semibold" data-bs-toggle="modal" data-bs-target="#newTaskModal">
+                        <i class="bi bi-plus-circle me-2"></i>Nova Tarefa
+                    </button>
+                </div>
+            </div>
+            <div class="col-lg-4 d-none d-lg-block">
+                <img src="{% static 'images/habits-illustration.svg' %}" alt="Ilustração de hábitos e tarefas" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<main class="habits-main-content py-5">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Habits Column -->
+            <div class="col-lg-6">
+                <!-- Habits Card -->
+                <div class="card border-0 shadow-lg habit-tracker-card">
+                    <div class="card-header bg-dark text-white py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h2 class="h4 mb-0 fw-semibold">
+                                <i class="bi bi-arrow-repeat text-yellow me-2"></i>Meus Hábitos
+                            </h2>
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-outline-yellow rounded-pill dropdown-toggle px-3" type="button" id="habitsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-funnel-fill me-1"></i>Filtrar
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow">
+                                    <li><h6 class="dropdown-header">Filtrar por</h6></li>
+                                    <li><a class="dropdown-item" href="#"><i class="bi bi-list-check me-2"></i>Todos</a></li>
+                                    <li><a class="dropdown-item" href="#"><i class="bi bi-check-circle me-2"></i>Ativos</a></li>
+                                    <li><a class="dropdown-item" href="#"><i class="bi bi-check-circle-fill me-2"></i>Concluídos</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><h6 class="dropdown-header">Ordenar por</h6></li>
+                                    <li><a class="dropdown-item" href="#"><i class="bi bi-sort-down me-2"></i>Data</a></li>
+                                    <li><a class="dropdown-item" href="#"><i class="bi bi-flag me-2"></i>Prioridade</a></li>
+                                    <li><a class="dropdown-item" href="#"><i class="bi bi-fire me-2"></i>Sequência</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="card-progress">
+                        <div class="progress-bar bg-yellow-gradient" style="width: 33%;"></div>
+                    </div>
+                    
+                    <div class="card-body p-0">
+                        <!-- Daily Stats -->
+                        <div class="daily-stats p-4 border-bottom">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="stat-item">
+                                        <div class="stat-value text-yellow">1/3</div>
+                                        <div class="stat-label">Completados hoje</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="stat-item">
+                                        <div class="stat-value text-yellow">85%</div>
+                                        <div class="stat-label">Taxa de sucesso</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Habits List -->
+                        <ul class="habits-list list-unstyled mb-0">
+                            <!-- Habit Item 1 -->
+                            <li class="habit-item checked">
+                                <div class="habit-checkbox">
+                                    <input type="checkbox" id="habit1" checked>
+                                    <label for="habit1"></label>
+                                </div>
+                                <div class="habit-content">
+                                    <div class="habit-main">
+                                        <h3 class="habit-title">Beber 3L de água</h3>
+                                        <p class="habit-desc">Manter hidratação para performance</p>
+                                    </div>
+                                    <div class="habit-meta">
+                                        <span class="habit-streak high">
+                                            <i class="bi bi-fire"></i>5 dias
+                                        </span>
+                                        <div class="habit-actions">
+                                            <button class="btn btn-action" title="Editar hábito">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-action text-danger" title="Remover hábito">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            
+                            <!-- Habit Item 2 -->
+                            <li class="habit-item">
+                                <div class="habit-checkbox">
+                                    <input type="checkbox" id="habit2">
+                                    <label for="habit2"></label>
+                                </div>
+                                <div class="habit-content">
+                                    <div class="habit-main">
+                                        <h3 class="habit-title">Dormir 8 horas</h3>
+                                        <p class="habit-desc">Recuperação muscular essencial</p>
+                                    </div>
+                                    <div class="habit-meta">
+                                        <span class="habit-streak medium">
+                                            <i class="bi bi-fire"></i>2 dias
+                                        </span>
+                                        <div class="habit-actions">
+                                            <button class="btn btn-action" title="Editar hábito">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-action text-danger" title="Remover hábito">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            
+                            <!-- Habit Item 3 -->
+                            <li class="habit-item">
+                                <div class="habit-checkbox">
+                                    <input type="checkbox" id="habit3">
+                                    <label for="habit3"></label>
+                                </div>
+                                <div class="habit-content">
+                                    <div class="habit-main">
+                                        <h3 class="habit-title">Meditar 15 minutos</h3>
+                                        <p class="habit-desc">Foco mental para treinos</p>
+                                    </div>
+                                    <div class="habit-meta">
+                                        <span class="habit-streak low">
+                                            <i class="bi bi-fire"></i>0 dias
+                                        </span>
+                                        <div class="habit-actions">
+                                            <button class="btn btn-action" title="Editar hábito">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-action text-danger" title="Remover hábito">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card-footer bg-light py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted"><i class="bi bi-info-circle me-1"></i>Clique para marcar como completo</small>
+                            <small class="text-muted">Atualizado agora há pouco</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tasks Column -->
+            <div class="col-lg-6">
+                <!-- Tasks Card -->
+                <div class="card border-0 shadow-lg task-manager-card">
+                    <div class="card-header bg-dark text-white py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h2 class="h4 mb-0 fw-semibold">
+                                <i class="bi bi-list-check text-yellow me-2"></i>Minhas Tarefas
+                            </h2>
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-outline-yellow rounded-pill dropdown-toggle px-3" type="button" id="tasksDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-funnel-fill me-1"></i>Filtrar
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow">
+                                    <li><h6 class="dropdown-header">Filtrar por</h6></li>
+                                    <li><a class="dropdown-item" href="#"><i class="bi bi-list-check me-2"></i>Todas</a></li>
+                                    <li><a class="dropdown-item" href="#"><i class="bi bi-exclamation-triangle me-2"></i>Prioridade alta</a></li>
+                                    <li><a class="dropdown-item" href="#"><i class="bi bi-clock me-2"></i>Vencendo hoje</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><h6 class="dropdown-header">Ordenar por</h6></li>
+                                    <li><a class="dropdown-item" href="#"><i class="bi bi-sort-down me-2"></i>Data</a></li>
+                                    <li><a class="dropdown-item" href="#"><i class="bi bi-flag me-2"></i>Prioridade</a></li>
+                                    <li><a class="dropdown-item" href="#"><i class="bi bi-check-circle me-2"></i>Status</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body p-0">
+                        <!-- Tasks Tabs -->
+                        <ul class="nav nav-tabs nav-justified" id="tasksTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="today-tab" data-bs-toggle="tab" data-bs-target="#today" type="button" role="tab">
+                                    <i class="bi bi-sun me-1"></i>Hoje
+                                    <span class="badge bg-yellow ms-1">2</span>
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="week-tab" data-bs-toggle="tab" data-bs-target="#week" type="button" role="tab">
+                                    <i class="bi bi-calendar-week me-1"></i>Semana
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="completed-tab" data-bs-toggle="tab" data-bs-target="#completed" type="button" role="tab">
+                                    <i class="bi bi-check-circle me-1"></i>Concluídas
+                                    <span class="badge bg-success ms-1">1</span>
+                                </button>
+                            </li>
+                        </ul>
+                        
+                        <!-- Tab Content -->
+                        <div class="tab-content p-4" id="tasksTabContent">
+                            <!-- Today Tab -->
+                            <div class="tab-pane fade show active" id="today" role="tabpanel">
+                                <div class="tasks-list">
+                                    <!-- Task Item 1 -->
+                                    <div class="task-item priority-high">
+                                        <div class="task-checkbox">
+                                            <input type="checkbox" id="task1">
+                                            <label for="task1"></label>
+                                        </div>
+                                        <div class="task-content">
+                                            <div class="task-main">
+                                                <h3 class="task-title">Planejar treino da semana</h3>
+                                                <div class="task-meta">
+                                                    <span class="task-priority">Alta prioridade</span>
+                                                    <span class="task-due"><i class="bi bi-clock me-1"></i>Hoje às 18:00</span>
+                                                </div>
+                                            </div>
+                                            <div class="task-actions">
+                                                <button class="btn btn-action" title="Editar tarefa">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <button class="btn btn-action text-danger" title="Remover tarefa">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Task Item 2 -->
+                                    <div class="task-item completed priority-medium">
+                                        <div class="task-checkbox">
+                                            <input type="checkbox" id="task2" checked>
+                                            <label for="task2"></label>
+                                        </div>
+                                        <div class="task-content">
+                                            <div class="task-main">
+                                                <h3 class="task-title">Comprar suplementos</h3>
+                                                <div class="task-meta">
+                                                    <span class="task-priority">Média prioridade</span>
+                                                    <span class="task-due"><i class="bi bi-clock me-1"></i>Hoje às 15:00</span>
+                                                </div>
+                                            </div>
+                                            <div class="task-actions">
+                                                <button class="btn btn-action" title="Editar tarefa">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <button class="btn btn-action text-danger" title="Remover tarefa">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="empty-state d-none">
+                                    <div class="empty-icon">
+                                        <i class="bi bi-check2-all"></i>
+                                    </div>
+                                    <h5>Todas as tarefas concluídas!</h5>
+                                    <p class="text-muted">Parabéns por manter sua produtividade</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Week Tab -->
+                            <div class="tab-pane fade" id="week" role="tabpanel">
+                                <div class="empty-state">
+                                    <div class="empty-icon">
+                                        <i class="bi bi-calendar-x"></i>
+                                    </div>
+                                    <h5>Nenhuma tarefa para esta semana</h5>
+                                    <p class="text-muted">Adicione novas tarefas para vê-las aqui</p>
+                                    <button class="btn btn-yellow mt-3" data-bs-toggle="modal" data-bs-target="#newTaskModal">
+                                        <i class="bi bi-plus-circle me-2"></i>Adicionar Tarefa
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Completed Tab -->
+                            <div class="tab-pane fade" id="completed" role="tabpanel">
+                                <div class="empty-state">
+                                    <div class="empty-icon">
+                                        <i class="bi bi-check2-circle"></i>
+                                    </div>
+                                    <h5>Nenhuma tarefa concluída</h5>
+                                    <p class="text-muted">Complete suas tarefas para vê-las aqui</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer bg-light py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted"><i class="bi bi-info-circle me-1"></i>5 tarefas pendentes</small>
+                            <small class="text-muted">Arraste para reordenar</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Stats Section -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-lg stats-card">
+                    <div class="card-header bg-dark text-white py-3">
+                        <h2 class="h4 mb-0 fw-semibold">
+                            <i class="bi bi-graph-up text-yellow me-2"></i>Minhas Estatísticas
+                        </h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <!-- Stat 1 -->
+                            <div class="col-md-4 mb-4 mb-md-0">
+                                <div class="stat-card">
+                                    <div class="stat-icon bg-yellow-light">
+                                        <i class="bi bi-check2-all text-yellow"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3 class="stat-value">85%</h3>
+                                        <h5 class="stat-title">Conclusão de hábitos</h5>
+                                        <p class="stat-desc">Sua média semanal</p>
+                                    </div>
+                                    <div class="progress mt-3">
+                                        <div class="progress-bar bg-yellow-gradient" style="width: 85%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Stat 2 -->
+                            <div class="col-md-4 mb-4 mb-md-0">
+                                <div class="stat-card">
+                                    <div class="stat-icon bg-yellow-light">
+                                        <i class="bi bi-list-check text-yellow"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3 class="stat-value">72%</h3>
+                                        <h5 class="stat-title">Tarefas concluídas</h5>
+                                        <p class="stat-desc">Taxa de sucesso</p>
+                                    </div>
+                                    <div class="progress mt-3">
+                                        <div class="progress-bar bg-yellow-gradient" style="width: 72%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Stat 3 -->
+                            <div class="col-md-4">
+                                <div class="stat-card">
+                                    <div class="stat-icon bg-yellow-light">
+                                        <i class="bi bi-lightning-charge text-yellow"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3 class="stat-value">18 dias</h3>
+                                        <h5 class="stat-title">Sequência atual</h5>
+                                        <p class="stat-desc">Recorde: 24 dias</p>
+                                    </div>
+                                    <div class="progress mt-3">
+                                        <div class="progress-bar bg-yellow-gradient" style="width: 75%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- New Habit Modal -->
+<div class="modal fade" id="newHabitModal" tabindex="-1" aria-labelledby="newHabitModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="newHabitModalLabel">
+                    <i class="bi bi-plus-circle-fill text-yellow me-2"></i>Novo Hábito
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-4">
+                        <label for="habitName" class="form-label fw-semibold">Nome do Hábito</label>
+                        <input type="text" class="form-control form-control-lg" id="habitName" placeholder="Ex: Beber 3L de água diariamente" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="habitDescription" class="form-label fw-semibold">Descrição (Opcional)</label>
+                        <textarea class="form-control" id="habitDescription" rows="2" placeholder="Por que esse hábito é importante para você?"></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Dificuldade</label>
+                        <div class="btn-group w-100 shadow-sm" role="group">
+                            <input type="radio" class="btn-check" name="habitDifficulty" id="easy" autocomplete="off" checked>
+                            <label class="btn btn-outline-success" for="easy">
+                                <i class="bi bi-emoji-smile me-2"></i>Fácil
+                            </label>
+
+                            <input type="radio" class="btn-check" name="habitDifficulty" id="medium" autocomplete="off">
+                            <label class="btn btn-outline-warning" for="medium">
+                                <i class="bi bi-emoji-neutral me-2"></i>Médio
+                            </label>
+
+                            <input type="radio" class="btn-check" name="habitDifficulty" id="hard" autocomplete="off">
+                            <label class="btn btn-outline-danger" for="hard">
+                                <i class="bi bi-emoji-frown me-2"></i>Difícil
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Frequência</label>
+                        <div class="d-flex flex-wrap gap-2">
+                            <input type="checkbox" class="btn-check" id="monday" autocomplete="off">
+                            <label class="btn btn-outline-secondary" for="monday">Seg</label>
+                            
+                            <input type="checkbox" class="btn-check" id="tuesday" autocomplete="off" checked>
+                            <label class="btn btn-outline-secondary" for="tuesday">Ter</label>
+                            
+                            <input type="checkbox" class="btn-check" id="wednesday" autocomplete="off" checked>
+                            <label class="btn btn-outline-secondary" for="wednesday">Qua</label>
+                            
+                            <input type="checkbox" class="btn-check" id="thursday" autocomplete="off" checked>
+                            <label class="btn btn-outline-secondary" for="thursday">Qui</label>
+                            
+                            <input type="checkbox" class="btn-check" id="friday" autocomplete="off" checked>
+                            <label class="btn btn-outline-secondary" for="friday">Sex</label>
+                            
+                            <input type="checkbox" class="btn-check" id="saturday" autocomplete="off">
+                            <label class="btn btn-outline-secondary" for="saturday">Sáb</label>
+                            
+                            <input type="checkbox" class="btn-check" id="sunday" autocomplete="off">
+                            <label class="btn btn-outline-secondary" for="sunday">Dom</label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="habitReminder" checked>
+                        <label class="form-check-label" for="habitReminder">Lembrar-me diariamente</label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-lg btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-lg btn-yellow rounded-pill px-4">
+                    <i class="bi bi-plus-circle-fill me-2"></i>Adicionar Hábito
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- New Task Modal -->
+<div class="modal fade" id="newTaskModal" tabindex="-1" aria-labelledby="newTaskModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="newTaskModalLabel">
+                    <i class="bi bi-plus-circle-fill text-yellow me-2"></i>Nova Tarefa
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-4">
+                        <label for="taskTitle" class="form-label fw-semibold">Título da Tarefa</label>
+                        <input type="text" class="form-control form-control-lg" id="taskTitle" placeholder="Ex: Planejar treino da semana" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="taskDescription" class="form-label fw-semibold">Descrição (Opcional)</label>
+                        <textarea class="form-control" id="taskDescription" rows="3" placeholder="Detalhes da tarefa..."></textarea>
+                    </div>
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="taskDueDate" class="form-label fw-semibold">Data de Vencimento</label>
+                            <input type="date" class="form-control" id="taskDueDate">
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="taskPriority" class="form-label fw-semibold">Prioridade</label>
+                            <select class="form-select" id="taskPriority">
+                                <option value="low">Baixa</option>
+                                <option value="medium" selected>Média</option>
+                                <option value="high">Alta</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="taskCategory" class="form-label fw-semibold">Categoria</label>
+                            <select class="form-select" id="taskCategory">
+                                <option value="work">Trabalho</option>
+                                <option value="personal" selected>Pessoal</option>
+                                <option value="health">Saúde</option>
+                                <option value="learning">Aprendizado</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="taskTimeEstimate" class="form-label fw-semibold">Tempo Estimado</label>
+                            <select class="form-select" id="taskTimeEstimate">
+                                <option value="15">15 minutos</option>
+                                <option value="30">30 minutos</option>
+                                <option value="60" selected>1 hora</option>
+                                <option value="120">2 horas</option>
+                                <option value="180">3+ horas</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <label class="form-label fw-semibold">Etiquetas</label>
+                        <div class="d-flex flex-wrap gap-2">
+                            <input type="checkbox" class="btn-check" id="label-important" autocomplete="off">
+                            <label class="btn btn-sm btn-outline-danger" for="label-important">
+                                <i class="bi bi-exclamation-lg me-1"></i>Importante
+                            </label>
+                            
+                            <input type="checkbox" class="btn-check" id="label-urgent" autocomplete="off">
+                            <label class="btn btn-sm btn-outline-warning" for="label-urgent">
+                                <i class="bi bi-clock me-1"></i>Urgente
+                            </label>
+                            
+                            <input type="checkbox" class="btn-check" id="label-followup" autocomplete="off">
+                            <label class="btn btn-sm btn-outline-info" for="label-followup">
+                                <i class="bi bi-arrow-repeat me-1"></i>Acompanhar
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-lg btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-lg btn-yellow rounded-pill px-4">
+                    <i class="bi bi-plus-circle-fill me-2"></i>Adicionar Tarefa
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+    <div id="successToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-success text-white">
+            <strong class="me-auto"><i class="bi bi-check-circle-fill me-2"></i>Sucesso</strong>
+            <small>Agora mesmo</small>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body">
+            Hábito adicionado com sucesso!
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/habits-tasks.js' %}"></script>
+<script>
+// Initialize tooltips
+var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+    return new bootstrap.Tooltip(tooltipTriggerEl)
+});
+
+// Initialize toasts
+var toastEl = document.getElementById('successToast');
+if(toastEl) {
+    var toast = new bootstrap.Toast(toastEl, {
+        autohide: true,
+        delay: 3000
+    });
+    
+    // Example of showing toast on form submission
+    document.querySelector('.btn-yellow').addEventListener('click', function() {
+        toast.show();
+    });
+}
+</script>
+{% endblock %}

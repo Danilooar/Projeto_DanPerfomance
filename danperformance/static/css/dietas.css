@@ -1,0 +1,406 @@
+:root {
+  /* Sistema de cores base */
+  --black-900: #000000;
+  --black-800: #121212;
+  --black-700: #1a1a1a;
+  --black-600: #252525;
+  --black-500: #333333;
+  
+  /* Cores da paleta especificada */
+  --primary-color: #2b5876;        /* Azul escuro */
+  --secondary-color: #4e4376;      /* Roxo azulado */
+  --accent-color: #f9a826;         /* Laranja dourado */
+  --success-color: #38ef7d;        /* Verde vibrante */
+  --info-color: #00b4db;           /* Azul claro */
+  --danger-color: #ff416c;         /* Vermelho rosado */
+  
+  /* Tons de neutros */
+  --dark-color: #121212;
+  --medium-dark: #1e1e1e;
+  --medium-color: #2d2d2d;
+  --light-color: #f8f9fa;
+  --muted-color: #6c757d;
+  
+  /* Gradientes */
+  --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  --gradient-accent: linear-gradient(to right, #f9a826, #f9571e);
+  
+  /* Espaçamentos */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+}
+
+body{
+  background-color: var(--black-900);
+
+}
+/* Layout do Dashboard */
+.diet-dashboard {
+  padding: var(--space-xl);
+  background-color: var(--black-800);
+  min-height: 100vh;
+  color: var(--light-color);
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--medium-color);
+}
+
+.dashboard-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dashboard-subtitle {
+  font-size: 1rem;
+  color: var(--muted-color);
+  margin-left: var(--space-xs);
+}
+
+/* Botões */
+.btn-add-diet {
+  font-weight: 600;
+  padding: var(--space-xs) var(--space-lg);
+  border-radius: 50px;
+  background: var(--gradient-accent);
+  color: var(--black-800);
+  border: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.btn-add-diet:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(249, 168, 38, 0.2);
+}
+
+/* Cards de Estatísticas */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.stat-card {
+  border: none;
+  border-radius: 12px;
+  padding: var(--space-lg);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.calorie-card {
+  background: linear-gradient(135deg, var(--danger-color), #e74c3c);
+  border-left: 4px solid var(--danger-color);
+}
+
+.protein-card {
+  background: linear-gradient(135deg, var(--success-color), #2ecc71);
+  border-left: 4px solid var(--success-color);
+}
+
+.carb-card {
+  background: var(--gradient-accent);
+  border-left: 4px solid var(--accent-color);
+}
+
+.fat-card {
+  background: linear-gradient(135deg, var(--info-color), #3498db);
+  border-left: 4px solid var(--info-color);
+}
+
+.stat-title {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: var(--space-xs);
+}
+
+.stat-value {
+  color: white;
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin-bottom: 0;
+}
+
+.stat-value small {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+.stat-icon {
+  position: absolute;
+  right: var(--space-lg);
+  top: var(--space-lg);
+  font-size: 2.5rem;
+  opacity: 0.2;
+  color: white;
+}
+
+.stat-progress {
+  margin-top: var(--space-md);
+  opacity: 0.8;
+}
+
+.progress {
+  height: 6px;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Tabela de Dados */
+.data-table-card {
+  background-color: var(--medium-dark);
+  border-radius: 12px;
+  padding: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+}
+
+.table-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.search-box {
+  position: relative;
+  width: 250px;
+}
+
+.search-box i {
+  position: absolute;
+  left: var(--space-md);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted-color);
+}
+
+.search-box input {
+  width: 100%;
+  padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-xl);
+  border-radius: 50px;
+  border: 1px solid var(--medium-color);
+  background-color: var(--black-600);
+  color: var(--light-color);
+  transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 0.25rem rgba(249, 168, 38, 0.1);
+  outline: none;
+}
+
+.diet-data-table {
+  width: 100%;
+  margin-bottom: 0;
+  color: var(--light-color);
+}
+
+.diet-data-table thead th {
+  border-bottom: 2px solid var(--medium-color);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  color: var(--muted-color);
+  padding: var(--space-md) var(--space-sm);
+}
+
+.diet-data-table tbody td {
+  vertical-align: middle;
+  padding: var(--space-md);
+  border-top: 1px solid var(--medium-color);
+}
+
+.sortable {
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.sortable:hover {
+  color: var(--accent-color);
+}
+
+.diet-date {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.diet-date .day {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--light-color);
+}
+
+.diet-date .month-year {
+  display: flex;
+  flex-direction: column;
+}
+
+.diet-date .month, .diet-date .year {
+  font-size: 0.8rem;
+  color: var(--muted-color);
+}
+
+.diet-row:hover {
+  background-color: var(--black-600);
+}
+
+.action-buttons {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.action-buttons .btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.action-buttons .btn-edit {
+  background-color: rgba(0, 180, 219, 0.1);
+  color: var(--info-color);
+}
+
+.action-buttons .btn-delete {
+  background-color: rgba(255, 65, 108, 0.1);
+  color: var(--danger-color);
+}
+
+.action-buttons .btn:hover {
+  transform: translateY(-2px);
+}
+
+.empty-table-message {
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--muted-color);
+}
+
+/* Gráficos */
+.chart-container {
+  background-color: var(--medium-dark);
+  border-radius: 12px;
+  padding: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+}
+
+.chart-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.chart-period-selector {
+  background-color: var(--black-600);
+  color: var(--light-color);
+  border: 1px solid var(--medium-color);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 6px;
+}
+
+.chart-placeholder {
+  height: 300px;
+  background-color: var(--black-600);
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--muted-color);
+}
+
+/* Responsividade */
+@media (max-width: 1200px) {
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+  
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .search-box {
+    width: 100%;
+    margin-top: var(--space-md);
+  }
+  
+  .diet-date {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  
+  .diet-date .day {
+    font-size: 1rem;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+}

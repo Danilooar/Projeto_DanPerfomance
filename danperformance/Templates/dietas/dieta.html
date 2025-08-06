@@ -1,0 +1,406 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dietas.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid diet-dashboard">
+    <!-- Header Section -->
+    <div class="row dashboard-header animate__animated animate__fadeIn">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="dashboard-title">
+                    <i class="fas fa-utensils me-2"></i>Controle Nutricional
+                </h1>
+                <a href="{% url 'criar' %}" class="btn btn-primary btn-add-diet">
+                    <i class="fas fa-plus-circle me-2"></i>Nova Entrada
+                </a>
+            </div>
+            <p class="dashboard-subtitle">Acompanhe seu progresso nutricional diário</p>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    {% if dietas.exists %}
+    <div class="row stats-row animate__animated animate__fadeInUp">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stat-card calorie-card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="stat-title">Calorias</h5>
+                            <h2 class="stat-value">{{ media_calorias|default:"0" }}<small>kcal</small></h2>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                    </div>
+                    <div class="stat-progress mt-3">
+                        <div class="progress">
+                            <div class="progress-bar bg-danger" role="progressbar" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stat-card protein-card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="stat-title">Proteínas</h5>
+                            <h2 class="stat-value">{{ media_proteinas|default:"0" }}<small>g</small></h2>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                    </div>
+                    <div class="stat-progress mt-3">
+                        <div class="progress">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stat-card carb-card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="stat-title">Carboidratos</h5>
+                            <h2 class="stat-value">{{ media_carboidratos|default:"0" }}<small>g</small></h2>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-bread-slice"></i>
+                        </div>
+                    </div>
+                    <div class="stat-progress mt-3">
+                        <div class="progress">
+                            <div class="progress-bar bg-warning" role="progressbar" style="width: 60%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stat-card fat-card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="stat-title">Gorduras</h5>
+                            <h2 class="stat-value">{{ media_gorduras|default:"0" }}<small>g</small></h2>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-oil-can"></i>
+                        </div>
+                    </div>
+                    <div class="stat-progress mt-3">
+                        <div class="progress">
+                            <div class="progress-bar bg-info" role="progressbar" style="width: 40%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Data Table -->
+    <div class="row animate__animated animate__fadeIn">
+        <div class="col-md-12">
+            <div class="card shadow-sm data-table-card">
+                <div class="card-header bg-white">
+                    <h5 class="table-title">
+                        <i class="fas fa-history me-2"></i>Histórico Nutricional
+                    </h5>
+                    <div class="table-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" class="form-control" placeholder="Pesquisar...">
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover diet-data-table">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="sortable">Data <i class="fas fa-sort"></i></th>
+                                    <th class="text-end">Calorias <small>(kcal)</small></th>
+                                    <th class="text-end">Proteínas <small>(g)</small></th>
+                                    <th class="text-end">Carbs <small>(g)</small></th>
+                                    <th class="text-end">Gorduras <small>(g)</small></th>
+                                    <th class="text-center">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for dieta in dietas %}
+                                <tr class="diet-row">
+                                    <td>
+                                        <div class="diet-date">
+                                            <span class="day">{{ dieta.data|date:"d" }}</span>
+                                            <span class="month">{{ dieta.data|date:"M" }}</span>
+                                            <span class="year">{{ dieta.data|date:"Y" }}</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-end">{{ dieta.calorias }}</td>
+                                    <td class="text-end">{{ dieta.proteinas }}</td>
+                                    <td class="text-end">{{ dieta.carboidratos }}</td>
+                                    <td class="text-end">{{ dieta.gorduras }}</td>
+                                    <td class="text-center">
+                                        <div class="btn-group action-buttons" role="group">
+                                            <a href="{% url 'editar' dieta.pk %}" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" title="Editar">
+                                                <i class="fas fa-pencil-alt"></i>
+                                            </a>
+                                            <a href="{% url 'deletar' dieta.pk %}" class="btn btn-sm btn-outline-danger" data-bs-toggle="tooltip" title="Excluir">
+                                                <i class="far fa-trash-alt"></i>
+                                            </a>
+                                            <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" title="Detalhes">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center py-5 empty-table-message">
+                                        <i class="fas fa-clipboard-list fa-3x mb-3 text-muted"></i>
+                                        <h5 class="text-muted">Nenhum registro encontrado</h5>
+                                        <p class="text-muted">Adicione sua primeira entrada nutricional</p>
+                                        <a href="{% url 'criar' %}" class="btn btn-primary mt-2">
+                                            <i class="fas fa-plus-circle me-2"></i>Criar Registro
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% if dietas.has_other_pages %}
+                <div class="card-footer bg-white">
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center mb-0">
+                            {% if dietas.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page=1" aria-label="First">
+                                    <span aria-hidden="true">&laquo;&laquo;</span>
+                                </a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ dietas.previous_page_number }}" aria-label="Previous">
+                                    <span aria-hidden="true">&laquo;</span>
+                                </a>
+                            </li>
+                            {% endif %}
+                            
+                            {% for i in dietas.paginator.page_range %}
+                                {% if dietas.number == i %}
+                                <li class="page-item active"><a class="page-link" href="#">{{ i }}</a></li>
+                                {% else %}
+                                <li class="page-item"><a class="page-link" href="?page={{ i }}">{{ i }}</a></li>
+                                {% endif %}
+                            {% endfor %}
+                            
+                            {% if dietas.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ dietas.next_page_number }}" aria-label="Next">
+                                    <span aria-hidden="true">&raquo;</span>
+                                </a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ dietas.paginator.num_pages }}" aria-label="Last">
+                                    <span aria-hidden="true">&raquo;&raquo;</span>
+                                </a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    {% if dietas.exists %}
+    <div class="row mt-4 animate__animated animate__fadeIn">
+        <div class="col-md-8">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white">
+                    <h5 class="chart-title">
+                        <i class="fas fa-chart-line me-2"></i>Evolução Nutricional
+                    </h5>
+                    <div class="chart-period-selector">
+                        <select class="form-select form-select-sm">
+                            <option>7 dias</option>
+                            <option selected>15 dias</option>
+                            <option>30 dias</option>
+                            <option>90 dias</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <canvas id="nutritionChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white">
+                    <h5 class="chart-title">
+                        <i class="fas fa-chart-pie me-2"></i>Distribuição de Macronutrientes
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="macronutrientsChart" height="300"></canvas>
+                    <div class="mt-3 text-center">
+                        <span class="badge bg-danger me-2"><i class="fas fa-square"></i> Proteínas</span>
+                        <span class="badge bg-warning me-2"><i class="fas fa-square"></i> Carboidratos</span>
+                        <span class="badge bg-info"><i class="fas fa-square"></i> Gorduras</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Tooltips
+    $('[data-bs-toggle="tooltip"]').tooltip();
+    
+    {% if dietas.exists %}
+    // Nutrition Line Chart
+    const nutritionCtx = document.getElementById('nutritionChart').getContext('2d');
+    const nutritionChart = new Chart(nutritionCtx, {
+        type: 'line',
+        data: {
+            labels: {{ datas|safe }},
+            datasets: [
+                {
+                    label: 'Calorias (kcal)',
+                    data: {{ calorias_data|safe }},
+                    borderColor: '#e74c3c',
+                    backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'Proteínas (g)',
+                    data: {{ proteinas_data|safe }},
+                    borderColor: '#2ecc71',
+                    backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'Carboidratos (g)',
+                    data: {{ carboidratos_data|safe }},
+                    borderColor: '#f39c12',
+                    backgroundColor: 'rgba(243, 156, 18, 0.1)',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'Gorduras (g)',
+                    data: {{ gorduras_data|safe }},
+                    borderColor: '#3498db',
+                    backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: true
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                tooltip: {
+                    mode: 'index',
+                    intersect: false,
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        drawBorder: false
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+
+    // Macronutrients Pie Chart
+    const macroCtx = document.getElementById('macronutrientsChart').getContext('2d');
+    const macroChart = new Chart(macroCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Proteínas', 'Carboidratos', 'Gorduras'],
+            datasets: [{
+                data: [
+                    {{ total_proteinas|default:"0" }},
+                    {{ total_carboidratos|default:"0" }},
+                    {{ total_gorduras|default:"0" }}
+                ],
+                backgroundColor: [
+                    '#e74c3c',
+                    '#f39c12',
+                    '#3498db'
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                datalabels: {
+                    formatter: (value, ctx) => {
+                        let sum = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                        let percentage = (value * 100 / sum).toFixed(1) + "%";
+                        return percentage;
+                    },
+                    color: '#fff',
+                    font: {
+                        weight: 'bold',
+                        size: 12
+                    }
+                }
+            },
+            cutout: '70%'
+        },
+        plugins: [ChartDataLabels]
+    });
+    {% endif %}
+});
+</script>
+{% endblock %}
+{% endblock %}
